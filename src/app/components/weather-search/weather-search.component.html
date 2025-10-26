@@ -1,0 +1,13 @@
+<mat-form-field appearance="fill">
+  <mat-label>City Name</mat-label>
+  <input
+    matInput
+    [(ngModel)]="cityName"
+    (keydown.enter)="searchByCity.emit(cityName)"
+    placeholder="Ex: London"
+  />
+</mat-form-field>
+
+<button class="search-btn" mat-raised-button color="primary" (click)="searchByCity.emit(cityName)">
+  Search
+</button>

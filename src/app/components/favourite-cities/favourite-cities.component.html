@@ -1,0 +1,13 @@
+<h2 class="fav-cities-title">Favourite cities:</h2>
+@for (city of favCities(); track city) {
+  <mat-chip
+    (click)="selectFavorite.emit(city)"
+    removable
+    (removed)="removeFromFavorite.emit(city)"
+    color="accent"
+    selected
+  >
+    {{ city }}
+    <mat-icon matChipRemove>cancel</mat-icon>
+  </mat-chip>
+}

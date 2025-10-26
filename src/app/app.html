@@ -1,0 +1,25 @@
+<div class="content">
+  <app-header
+    [favCities]="favouriteCities()"
+    (searchByCity)="searchWeather($event)"
+    (removeFromFavorite)="removeFavoriteCity($event)"
+  ></app-header>
+
+  <br />
+
+  @let currentWeatherVal = currentWeather.value();
+
+  @if (currentWeatherVal) {
+    <app-current-weather-container
+      [currentWeather]="currentWeatherVal"
+      (addToFavorite)="addFavoriteCity($event)"
+    ></app-current-weather-container>
+  }
+
+  <br />
+
+  @let foreCastVal = fiveDayForecast.value();
+  @if (foreCastVal?.length) {
+    <app-forecast-list [forecastList]="foreCastVal!"></app-forecast-list>
+  }
+</div>

@@ -1,0 +1,12 @@
+<header class="header">
+  <app-weather-search (searchByCity)="searchByCity.emit($event)"></app-weather-search>
+
+  @let favCitiesVal = favCities();
+  @if (favCitiesVal.length) {
+    <app-favourite-cities
+      [favCities]="favCitiesVal"
+      (selectFavorite)="searchByCity.emit($event)"
+      (removeFromFavorite)="removeFromFavorite.emit($event)"
+    ></app-favourite-cities>
+  }
+</header>

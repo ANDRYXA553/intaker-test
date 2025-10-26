@@ -1,0 +1,27 @@
+@let currentWeatherVal = currentWeather();
+@let latestWeather = currentWeatherVal.weather[0];
+<mat-card class="weather-card">
+  <mat-card-header>
+    <mat-card-title>Current Weather in {{ currentWeatherVal.name }}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="current-weather-content">
+    @if (latestWeather) {
+      <img
+        [ngSrc]="getWeatherIconUrl(latestWeather.icon)"
+        width="50"
+        height="50"
+        alt="Weather Icon"
+        class="weather-icon"
+      />
+    }
+
+    <div>
+      <p>Temperature: {{ currentWeatherVal.main.temp }}°C</p>
+      <p>Humidity: {{ currentWeatherVal.main.humidity }}%</p>
+      <p>Description: {{ latestWeather.description }}</p>
+    </div>
+    <button mat-raised-button color="accent" (click)="addToFavorite.emit(currentWeatherVal.name)">
+      Add to Favorites
+    </button>
+  </mat-card-content>
+</mat-card>

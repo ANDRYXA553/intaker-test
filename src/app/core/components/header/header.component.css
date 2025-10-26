@@ -1,0 +1,10 @@
+.header {
+  display: flex;
+  gap: 24px;
+}
+
+@media (max-width: 540px) {
+  .header {
+    flex-direction: column;
+  }
+}

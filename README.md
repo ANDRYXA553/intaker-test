@@ -1,13 +1,16 @@
-All tokens are already set in environment file.
+## ⚙️ Requirements
 
-Please node v22.
+- **Node.js:** v22  
+- **Angular CLI:** Installed globally (`npm install -g @angular/cli`)  
+- **Environment:** All required tokens are already set in the `environment` file
 
-To Install dependencies use:  "npm install"
+---
 
-To serve application use: "ng s"
+## 🚀 Setup & Installation
 
-App is running on port: 4201
-
-1. Tests are written for weather.service and for basic component creation.
-2. For http request caching used "@ngneat/cashew". Implemented in memory caching, can be replaced with browser storage in needed.
-3. Added ability to add city to favourites and use it as shortcut. 
+1. **Install dependencies**
+   ```bash
+   npm install
+2. **Run application (App is running on port 4201)**
+   ```bash
+   ng s
